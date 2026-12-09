@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
-const LOGIN_REQUIRED_PATHS = ["/chatlog", "/settings"];
+const LOGIN_REQUIRED_PATHS = ["/chatlog", "/settings", "/admin"];
 
 export default function AuthGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -14,7 +14,7 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
     const isLoginRequired = LOGIN_REQUIRED_PATHS.some(path => pathname.startsWith(path));
 
     if (!token && isLoginRequired) {
-      router.replace("/login");
+      router.replace(`/login?redirect=${encodeURIComponent(pathname)}`);
     }
   }, [pathname, router]);
 
